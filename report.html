@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Ridgeline Weather Network - Coordinator Report</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 16mm 17mm;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        color: #14244d;
+        font-size: 10.5pt;
+        line-height: 1.32;
+        margin: 0;
+      }
+      h1 {
+        font-size: 22pt;
+        margin: 0 0 3mm;
+      }
+      h2 {
+        font-size: 13pt;
+        border-bottom: 2px solid #14244d;
+        padding-bottom: 2mm;
+        margin: 6mm 0 3mm;
+      }
+      p {
+        margin: 2mm 0;
+      }
+      .lead {
+        background: #c51f3c;
+        color: white;
+        padding: 4mm;
+        border-radius: 3mm;
+        font-weight: bold;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 2mm;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #c9ced8;
+        padding: 2mm 1.5mm;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #edf0f5;
+        font-size: 9pt;
+      }
+      td {
+        font-size: 9.2pt;
+      }
+      .small {
+        font-size: 8.8pt;
+        color: #46516b;
+      }
+      .keep {
+        color: #17633a;
+        font-weight: bold;
+      }
+      .remove {
+        color: #9f1830;
+        font-weight: bold;
+      }
+      .visit {
+        background: #eef3ff;
+        padding: 3mm;
+        border-left: 4px solid #14244d;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Ridgeline Weather Network</h1>
+    <p class="small">
+      Coordinator report | six-week pack | 8 stations | 10-minute weather
+      records
+    </p>
+
+    <p class="lead">
+      Use the non-flagged weather records for the spring summary, with the
+      channel- and interval-specific exclusions below. Do not use S05 GPS
+      latitude for mapping until the station identity is checked.
+    </p>
+
+    <h2>What is usable</h2>
+    <p>
+      Most station records have complete 10-minute coverage. Keep all channels
+      unless they appear in the action table. The main limitations are isolated
+      sensor readings, one flatlined temperature series, post-maintenance
+      shifts, and two timestamp/coverage problems.
+    </p>
+    <table>
+      <tr>
+        <th>Station</th>
+        <th>Use for summary</th>
+        <th>Action needed</th>
+      </tr>
+      <tr>
+        <td>S02</td>
+        <td>Use non-pressure channels.</td>
+        <td class="remove">
+          Do not use pressure from the board-swap time onward.
+        </td>
+      </tr>
+      <tr>
+        <td>S03</td>
+        <td>
+          Use non-flagged channels and temperature outside the flatline/outlier
+          intervals.
+        </td>
+        <td class="remove">
+          Remove four impossible temperature readings and the 6.5 C flatline.
+        </td>
+      </tr>
+      <tr>
+        <td>S04</td>
+        <td>Use all non-flagged channels.</td>
+        <td class="remove">
+          Remove the isolated 16:10-16:30 rain burst on 2 April.
+        </td>
+      </tr>
+      <tr>
+        <td>S05</td>
+        <td>Use weather values except flagged humidity readings.</td>
+        <td class="remove">
+          Remove RH values above 100%; verify station latitude before spatial
+          analysis.
+        </td>
+      </tr>
+      <tr>
+        <td>S06</td>
+        <td>
+          Use records outside the timestamp rewind and final missing tail.
+        </td>
+        <td class="remove">
+          Exclude only the second rewound timestamp occurrences and missing
+          final records.
+        </td>
+      </tr>
+      <tr>
+        <td>S07</td>
+        <td>Use non-wind channels.</td>
+        <td class="remove">
+          Do not use wind speed after the anemometer replacement until checked.
+        </td>
+      </tr>
+      <tr>
+        <td>S08</td>
+        <td>
+          Use records outside the coverage gap; remove the appended duplicate
+          day.
+        </td>
+        <td class="remove">
+          Exclude the gap and remove the exact duplicate Apr 5 block.
+        </td>
+      </tr>
+    </table>
+
+    <h2>Where to send the technician</h2>
+    <div class="visit">
+      <strong>Visit S07 first.</strong> The wind-speed median falls from about
+      9.25 to 2.70 km/h after the replacement, while neighboring stations do not
+      show a comparable reduction. In one hour, confirm the replacement model
+      and wiring, check cup rotation and mounting height, and compare the logger
+      against a handheld or known-good anemometer.
+    </div>
+    <p>
+      S07 is the best first visit because the change is large, begins at a
+      documented hardware intervention, and can be tested or repaired directly
+      in the field. S05 humidity is also important, but its cause is less
+      immediately identifiable from the pack.
+    </p>
+
+    <h2>Decisions and cautions</h2>
+    <table>
+      <tr>
+        <th>Finding</th>
+        <th>Evidence</th>
+        <th>Coordinator implication</th>
+      </tr>
+      <tr>
+        <td>S05 humidity</td>
+        <td>
+          451 readings exceed 100%, reaching 105%, while nearby stations remain
+          physical.
+        </td>
+        <td>Exclude only those RH readings; inspect the humidity sensor.</td>
+      </tr>
+      <tr>
+        <td>S02 pressure</td>
+        <td>
+          Pressure residual changes after the uncalibrated board swap and
+          persists.
+        </td>
+        <td>Do not silently merge pre- and post-swap pressure series.</td>
+      </tr>
+      <tr>
+        <td>S08 duplicate block</td>
+        <td>The Apr 5 block is an exact repeat appended after Apr 11.</td>
+        <td>Remove the later copy; retain the earlier observations.</td>
+      </tr>
+      <tr>
+        <td>S05 location</td>
+        <td>
+          GPS latitude is about 39.754 degrees; metadata says 39.570 degrees.
+        </td>
+        <td>
+          Retain weather values, but verify the station identity before mapping
+          or comparing location.
+        </td>
+      </tr>
+    </table>
+    <p class="small">
+      The checker records these as 14 candidate flags in flags.csv. Corrections
+      are made only where the duplicate block can be removed deterministically;
+      missing or uncertain records are excluded rather than filled in.
+    </p>
+  </body>
+</html>

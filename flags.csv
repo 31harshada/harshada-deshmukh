@@ -1,0 +1,15 @@
+station_id,channel,start_utc,end_utc,issue,action,note
+S02,pressure_hpa,2025-03-21 11:00,2025-04-11 23:50,post-swap pressure offset,exclude,Pressure residual changes from about -1 hPa before maintenance to about 5 hPa afterward and persists.
+S07,wind_kmh,2025-03-26 00:00,2025-04-11 23:50,post-replacement wind-speed shift,exclude,Wind speed falls sharply after the anemometer replacement and becomes much lower than time-matched neighboring stations.
+S04,rain_mm,2025-04-02 16:10,2025-04-02 16:30,isolated post-cleaning rain burst,exclude,Rain spikes after gauge cleaning while comparison stations record no rain at the same times.
+S03,temp_c,2025-03-05 14:20,2025-03-05 14:20,impossible temperature reading,exclude,The isolated -40.0 C reading is outside the supported physical range.
+S03,temp_c,2025-03-12 03:40,2025-03-12 03:40,impossible temperature reading,exclude,The isolated 85.0 C reading is outside the supported physical range.
+S03,temp_c,2025-04-02 22:10,2025-04-02 22:10,impossible temperature reading,exclude,The isolated -40.0 C reading is outside the supported physical range.
+S03,temp_c,2025-04-08 09:50,2025-04-08 09:50,impossible temperature reading,exclude,The isolated 85.0 C reading is outside the supported physical range.
+S03,temp_c,2025-03-18 06:00,2025-03-21 14:00,temperature flatline,exclude,temp_c remains exactly 6.5 for 481 consecutive records.
+S05,rh_pct,2025-03-07 12:10,2025-03-11 00:00,relative humidity above physical limit,exclude,451 readings exceed the physical 100 percent limit.
+S06,all,2025-03-24 10:10,2025-03-24 16:00,rewound non-identical duplicate timestamps,exclude,Exclude only the second occurrence of each rewound timestamp because the repeated rows follow a logger-time rewind.
+S06,all,2025-04-11 18:00,2025-04-11 23:50,missing final coverage,exclude,This station ends before the network's latest weather timestamp.
+S08,all,2025-04-05 00:00,2025-04-05 23:50,appended exact duplicate block,correct,Remove the later exact-duplicate block because it repeats earlier rows after a later timestamp.
+S08,all,2025-03-16 14:00,2025-03-18 01:30,weather and GPS coverage gap,exclude,Weather and GPS records are both absent across the expected 10-minute intervals.
+S05,metadata,2025-03-01 00:00,2025-04-11 23:50,GPS latitude disagrees with station metadata,keep,"GPS metadata disagrees with stations.csv, but the weather measurements are retained pending identity verification."
